@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Прокат PlayStation 5, Xbox Series X и Nintendo Switch в Москве. Цены и комплектация.">
+  <title>Бери-играй! — аренда игровых консолей</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">К основному содержанию</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">+</span> Бери-играй!</a>
+      <nav aria-label="Основная навигация">
+        <a href="#catalog">Консоли</a>
+        <a href="#kit">Комплект</a>
+        <a href="#rental">Условия</a>
+        <a href="#questions">Вопросы</a>
+        <a href="#request">Расчёт</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Прокат игровых консолей в Москве</p>
+        <h1 id="hero-title">Консоль<br>на выходные<span>.</span></h1>
+        <p>PlayStation, Xbox и Nintendo Switch на сутки или на выходные. Контроллеры и кабели входят в комплект.</p>
+        <a class="button" href="#catalog">Выбрать консоль</a>
+      </div>
+      <aside class="hero-info" aria-labelledby="hero-info-title">
+        <h2 id="hero-info-title">Коротко об аренде</h2>
+        <dl>
+          <div><dt>Цена</dt><dd>От 890 ₽ за сутки</dd></div>
+          <div><dt>Срок</dt><dd>От 24 часов с момента получения</dd></div>
+          <div><dt>Подключение</dt><dd>К телевизору или монитору с HDMI</dd></div>
+        </dl>
+      </aside>
+    </section>
+    <section class="catalog wrap" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div>
+          <h2 id="catalog-title">Выбери консоль</h2>
+          <p>Выбери платформу и сравни стоимость аренды.</p>
+        </div>
+        <div class="filters" aria-label="Платформа" role="group" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="playstation" aria-pressed="false">PlayStation</button>
+          <button type="button" data-filter="xbox" aria-pressed="false">Xbox</button>
+          <button type="button" data-filter="nintendo" aria-pressed="false">Nintendo</button>
+        </div>
+      </div>
+      <p class="visually-hidden" id="filter-status" role="status"></p>
+      <div class="cards">
+        <article class="card" data-platform="playstation">
+          <img class="cover" src="images/playstation-5.png" width="960" height="1280" alt="PlayStation 5 и геймпад DualSense" loading="lazy" decoding="async">
+          <div class="card-body">
+            <h3>PlayStation 5</h3>
+            <p>В комплекте два геймпада DualSense.</p>
+            <div class="card-bottom">
+              <strong>1 190 ₽ <small>/ сутки</small></strong>
+              <a href="#request" data-console="playstation" aria-label="Выбрать PlayStation 5 для расчёта">Выбрать</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-platform="xbox">
+          <img class="cover" src="images/xbox-series-x.png" width="780" height="615" alt="Чёрная консоль Xbox Series X с геймпадом" loading="lazy" decoding="async">
+          <div class="card-body">
+            <h3>Xbox Series X</h3>
+            <p>Два беспроводных геймпада в комплекте.</p>
+            <div class="card-bottom">
+              <strong>990 ₽ <small>/ сутки</small></strong>
+              <a href="#request" data-console="xbox" aria-label="Выбрать Xbox Series X для расчёта">Выбрать</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-platform="nintendo">
+          <img class="cover" src="images/nintendo-switch.webp" width="960" height="549" alt="Nintendo Switch в док-станции и красно-синие Joy-Con" loading="lazy" decoding="async">
+          <div class="card-body">
+            <h3>Nintendo Switch</h3>
+            <p>В комплекте док-станция и пара Joy-Con.</p>
+            <div class="card-bottom">
+              <strong>890 ₽ <small>/ сутки</small></strong>
+              <a href="#request" data-console="nintendo" aria-label="Выбрать Nintendo Switch для расчёта">Выбрать</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="kit wrap" id="kit" aria-labelledby="kit-title">
+      <div class="section-head">
+        <div>
+          <h2 id="kit-title">Что в комплекте</h2>
+          <p>Приставка и всё для подключения к телевизору.</p>
+        </div>
+      </div>
+      <ul class="kit-list">
+        <li>
+          <h3>Контроллеры</h3>
+          <p>Два геймпада для PlayStation или Xbox, пара Joy-Con для Nintendo Switch.</p>
+        </li>
+        <li>
+          <h3>Кабели</h3>
+          <p>Кабель HDMI для телевизора и блок питания или сетевой кабель.</p>
+        </li>
+        <li>
+          <h3>Док-станция Switch</h3>
+          <p>Подключается к телевизору по HDMI. В дороге можно играть на экране консоли.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="rental wrap" id="rental" aria-labelledby="rental-title">
+      <div class="rental-intro">
+        <h2 id="rental-title">Как работает прокат</h2>
+        <p>Минимальный срок аренды — 24 часа с момента получения комплекта.</p>
+        <a class="button button-dark" href="#catalog">Сравнить цены</a>
+      </div>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Выбери консоль</h3>
+            <p>Выбери модель и проверь стоимость на нужный срок.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Забери комплект</h3>
+            <p>При получении проверь, что в комплекте есть контроллеры и кабели.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Верни после игры</h3>
+            <p>Верни приставку и аксессуары к концу срока аренды.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="questions wrap" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Частые вопросы</h2>
+      <div>
+        <details>
+          <summary>Что нужно для подключения?</summary>
+          <p>Телевизор или монитор с разъёмом HDMI. Кабель для подключения есть в комплекте.</p>
+        </details>
+        <details>
+          <summary>Можно ли играть вдвоём?</summary>
+          <p>Да, если игра поддерживает режим для двоих на одной консоли. Для PlayStation и Xbox в комплекте два геймпада. Для Switch можно использовать пару Joy-Con.</p>
+        </details>
+        <details>
+          <summary>Можно взять консоль на выходные?</summary>
+          <p>Да. Например, с субботы утром до понедельника утром — двое суток.</p>
+        </details>
+      </div>
+    </section>
+    <section class="request wrap" id="request" aria-labelledby="request-title">
+      <div>
+        <h2 id="request-title">Расчёт стоимости</h2>
+        <p>Выбери консоль и укажи срок аренды в сутках.</p>
+      </div>
+      <form class="request-form" aria-label="Калькулятор аренды" hidden>
+        <div class="request-fields">
+          <div>
+            <label for="console">Консоль</label>
+            <select id="console" name="console" required>
+              <option value="">Выбери модель</option>
+              <option value="playstation" data-price="1190">PlayStation 5</option>
+              <option value="xbox" data-price="990">Xbox Series X</option>
+              <option value="nintendo" data-price="890">Nintendo Switch</option>
+            </select>
+          </div>
+          <div>
+            <label for="days">Количество суток</label>
+            <input id="days" name="days" type="number" min="1" max="30" step="1" value="1" required>
+          </div>
+        </div>
+        <button class="button" type="submit">Рассчитать стоимость</button>
+        <p id="request-result" role="status"></p>
+      </form>
+      <noscript><p>Для расчёта стоимости в форме включи JavaScript.</p></noscript>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">+</span> Бери-играй!</a>
+      <p>Прокат консолей в Москве</p>
+      <button class="contact-open" type="button" aria-haspopup="dialog" aria-controls="contact-dialog" hidden>Оставить заявку</button>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+  <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title" aria-describedby="contact-note">
+    <h2 id="contact-title">Оставить заявку</h2>
+    <p id="contact-note">Демонстрационная форма. Введённые данные никуда не отправляются.</p>
+    <form class="contact-form" method="dialog">
+      <label for="contact-email">Электронная почта</label>
+      <input id="contact-email" type="email" autocomplete="off" placeholder="Почта для ответа" required autofocus>
+      <label for="contact-message">Комментарий</label>
+      <textarea id="contact-message" rows="3" maxlength="500" placeholder="Модель, даты или вопрос"></textarea>
+      <div class="contact-actions">
+        <button class="button" type="submit">Проверить заявку</button>
+        <button class="contact-close" type="button">Закрыть</button>
+      </div>
+      <p class="contact-result" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>

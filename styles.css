@@ -1,0 +1,389 @@
+:root {
+  color-scheme: dark;
+  --bg: #131512;
+  --panel: #1d201a;
+  --edge: #383e32;
+  --text: #f6f6ed;
+  --muted: #bbc1b2;
+  --lime: #e1fa79;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: 4px; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid #f99459; outline-offset: 4px; }
+.wrap { width: min(1180px, calc(100% - 96px)); margin-inline: auto; }
+.header { border-bottom: 1px solid var(--edge); }
+
+.skip-link {
+  position: absolute;
+  inset: 12px auto auto 12px;
+  z-index: 1;
+  padding: 10px 14px;
+  background: var(--lime);
+  color: var(--bg);
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus { transform: none; }
+
+/* Flexbox выравнивает элементы шапки и подвала. На узком экране они переносятся. */
+.header-inner, .footer-inner, nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.header-inner, .footer-inner {
+  justify-content: space-between;
+  min-height: 72px;
+  padding-block: 14px;
+}
+.brand:hover { color: var(--lime); }
+.brand {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font-weight: 800;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--lime);
+  border-radius: 6px;
+  color: var(--lime);
+  font-size: 20px;
+  line-height: 1;
+}
+nav a, .footer a, .card-bottom a { text-decoration: none; }
+nav a:hover, .footer a:hover, .card-bottom a:hover { color: var(--lime); text-decoration: underline; }
+section[id] { scroll-margin-block-start: 18px; }
+
+/* Grid размещает заголовок и условия проката на первом экране в разных по ширине колонках. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 34px;
+  padding-block: 44px 58px;
+}
+.hero-copy { align-self: center; padding-block: 14px; }
+.eyebrow {
+  color: var(--lime);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+h1, h2, h3, p { margin: 0; }
+h1 {
+  font-size: clamp(2.7rem, 5.7vw, 5.8rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-block: 18px;
+}
+h1 span { color: var(--lime); }
+.hero-copy > p:not(.eyebrow), .section-head p, .card p, .steps p, .questions p, .footer p { color: var(--muted); line-height: 1.55; }
+.hero-copy > p:not(.eyebrow) { max-width: 32ch; font-size: 1.05rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 17px;
+  border-radius: 8px;
+  margin-top: 22px;
+  background: var(--lime);
+  color: #181b0f;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: #f2ffbc; }
+.hero-info {
+  align-self: center;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--panel);
+}
+.hero-info h2 { font-size: 1.4rem; }
+.hero-info dl { margin: 14px 0 0; }
+.hero-info dl div { padding-block: 10px; border-top: 1px solid var(--edge); }
+.hero-info dt { color: var(--muted); font-size: 0.88rem; }
+.hero-info dd { margin: 3px 0 0; font-weight: 600; }
+
+h2 {
+  font-size: clamp(1.85rem, 4vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+h3 { font-size: 1.16rem; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.section-head p { margin-top: 7px; }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filters button {
+  border: 1px solid var(--edge);
+  color: var(--text);
+  background: var(--panel);
+  border-radius: 30px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.filters button:hover { border-color: var(--lime); }
+.filters button[aria-pressed="true"] {
+  background: var(--lime);
+  color: #181b0f;
+  border-color: var(--lime);
+}
+
+/* Grid перестраивает каталог с трёх колонок до одной. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--panel);
+}
+/* Flexbox прижимает цену и ссылку к низу карточки. */
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 17px;
+  gap: 7px;
+}
+.card-bottom {
+  margin-top: auto;
+  padding-top: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.card-bottom small { color: var(--muted); font-weight: 400; }
+.card-bottom a { color: var(--lime); font-size: 0.85rem; }
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: contain;
+  background: #fff;
+  padding: 12px;
+}
+
+.kit { margin-top: clamp(36px, 5vw, 54px); }
+/* Flexbox переносит пункты комплекта, когда им не хватает ширины. */
+.kit-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kit-list li {
+  flex: 1 1 250px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.kit-list p {
+  margin-top: 7px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Сетка условий делит блок на введение и список шагов, с разными пропорциями. */
+.rental {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  margin-block: 54px;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.rental-intro, .steps { padding: clamp(18px, 4vw, 48px); }
+.rental-intro { background: var(--lime); color: #1a2010; }
+.rental-intro p { margin-top: 12px; line-height: 1.5; }
+.button-dark { background: #1a2010; color: var(--text); }
+.button-dark:hover { background: #374625; }
+.steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 19px;
+  margin: 0;
+  list-style: none;
+  counter-reset: step;
+  background: var(--panel);
+}
+.steps li {
+  display: flex;
+  align-items: start;
+  gap: 11px;
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--lime);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 20px;
+  padding-bottom: 62px;
+}
+details { border-bottom: 1px solid var(--edge); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 600; }
+summary:hover { color: var(--lime); }
+details p { margin-top: 9px; }
+/* Grid ставит описание формы рядом с полями на широких экранах. */
+.request {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 22px;
+  margin-bottom: clamp(36px, 5vw, 62px);
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--panel);
+}
+.request p {
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.request-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.request-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+.request-form input, .request-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #737a68;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.request-form button { border: 0; cursor: pointer; }
+#request-result:empty { margin: 0; }
+.footer { border-top: 1px solid var(--edge); }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width < 1024px) {
+  .wrap { width: calc(100% - 56px); }
+  .hero { gap: 22px; padding-block: 32px 44px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (width < 640px) {
+  .wrap { width: calc(100% - 32px); }
+  .header-inner { display: block; }
+  nav { gap: 5px 16px; margin-top: 8px; }
+  nav a { display: block; padding-block: 8px; }
+  .hero, .cards, .rental, .questions, .request, .request-fields { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 16px 36px; }
+  h1 { font-size: clamp(2.4rem, 9vw, 3.8rem); }
+  .rental { margin-block: 36px; }
+  .questions { padding-bottom: 36px; }
+}
+
+.contact-open, .contact-close {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+.contact-open:hover, .contact-close:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.contact-dialog {
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: clamp(18px, 5vw, 28px);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--panel);
+  color: var(--text);
+}
+.contact-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.contact-dialog h2 { font-size: clamp(1.6rem, 5vw, 2rem); }
+.contact-dialog p { margin-top: 10px; color: var(--muted); }
+.contact-form label {
+  display: block;
+  margin-block: 12px 4px;
+  font-weight: 600;
+}
+.contact-form input, .contact-form textarea {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #737a68;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.contact-form textarea { resize: vertical; }
+
+/* Flexbox переносит кнопки заявки на узких экранах. */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.contact-actions .button {
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+}
+.contact-result:empty { margin: 0; }
